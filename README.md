@@ -32,6 +32,10 @@ The current system answers the descriptive questions. It produces a CLV transact
 - Power BI report: implemented with nine pages and 99 visual containers.
 - Predictive CLV, authentication, production deployment, and a separate web frontend: not implemented.
 
+## Deployment summary
+
+The recommended demonstration deployment uses **GitHub** for source control, **Render Free Web Service** for the FastAPI backend, and **TiDB Cloud Starter in MySQL-compatible mode** for the database. Create and populate the database with [`scripts/create_tables.py`](scripts/create_tables.py) and [`scripts/import_prepared_data.py`](scripts/import_prepared_data.py), then configure `DATABASE_URL` and `ALLOWED_ORIGINS` as Render environment variables. Use `uvicorn backend.main:app --host 0.0.0.0 --port $PORT` as the Render start command. See the complete [deployment guide](docs/deployment.md) for setup, commands, verification, troubleshooting, free-tier limitations, and Power BI notes.
+
 ## Repository structure
 
 ```text

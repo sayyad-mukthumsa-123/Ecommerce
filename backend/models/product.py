@@ -1,6 +1,6 @@
 """Product ORM model."""
 
-from sqlalchemy import Float, Integer, Text
+from sqlalchemy import Float, Integer, String, Text
 from sqlalchemy.orm import Mapped, mapped_column
 
 from .base import Base
@@ -9,7 +9,7 @@ from .base import Base
 class Product(Base):
     __tablename__ = "products"
 
-    product_id: Mapped[str] = mapped_column(Text, primary_key=True)
+    product_id: Mapped[str] = mapped_column(String(64), primary_key=True)
     product_category_name: Mapped[str | None] = mapped_column(Text)
     product_name_lenght: Mapped[int | None] = mapped_column(Integer)
     product_description_lenght: Mapped[int | None] = mapped_column(Integer)
